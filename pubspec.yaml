@@ -18,7 +18,7 @@ dependencies:
 
 flutter:
   uses-material-design: true
-dev_dependencies:
+  dev_dependencies:
   flutter_launcher_icons: ^0.14.1
 
 flutter_launcher_icons:

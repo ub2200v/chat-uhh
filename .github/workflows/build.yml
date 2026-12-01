@@ -14,11 +14,28 @@ jobs:
         with:
           flutter-version: '3.24.0'
           channel: 'stable'
-      - run: flutter create . --project-name chat_uhh
+      - name: Setup Flutter Project & Firebase
+        run: |
+          mkdir -p temp_app
+          cd temp_app
+          flutter create . --project-name chat_uhh --org com.example
+          cp -r android ios web linux macos windows ../ || true
+          cd ..
+          rm -rf temp_app
+          mkdir -p android/app
+          cp google-services.json android/app/google-services.json
+          sed -i 's/android:label="chat_uhh"/android:label="chat uhh💖"/g' android/app/src/main/AndroidManifest.xml
+          sed -i 's/minSdk = flutter.minSdkVersion/minSdk = 23/g' android/app/build.gradle || true
+          sed -i 's/minSdkVersion flutter.minSdkVersion/minSdkVersion 23/g' android/app/build.gradle || true
+          if ! grep -q "google-services" android/settings.gradle; then
+            sed -i 's/id "com.android.application"/id "com.android.application"\n    id "com.google.gms.google-services" version "4.4.2" apply false/g' android/settings.gradle || true
+          fi
+          if ! grep -q "com.google.gms.google-services" android/app/build.gradle; then
+            sed -i 's/id "com.android.application"/id "com.android.application"\n    id "com.google.gms.google-services"/g' android/app/build.gradle || true
+          fi
       - run: flutter pub get
       - run: flutter build apk --release
       - uses: actions/upload-artifact@v4
         with:
           name: chat-uhh-apk
           path: build/app/outputs/flutter-apk/app-release.apk
-          

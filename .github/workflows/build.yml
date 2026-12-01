@@ -29,29 +29,13 @@ jobs:
           mkdir -p android/app
           cp google-services.json android/app/google-services.json
           sed -i 's/android:label="chat_uhh"/android:label="chat uhh💖"/g' android/app/src/main/AndroidManifest.xml
-          python3 -c '
-          import os
-          if os.path.exists("android/settings.gradle"):
-              s = open("android/settings.gradle").read()
-              s = s.replace("id \"com.android.application\" version", "id \"com.google.gms.google-services\" version \"4.4.2\" apply false\n    id \"com.android.application\" version")
-              open("android/settings.gradle", "w").write(s)
-              b = open("android/app/build.gradle").read()
-              b = b.replace("minSdkVersion flutter.minSdkVersion", "minSdkVersion 23").replace("minSdk = flutter.minSdkVersion", "minSdk = 23")
-              b = b.replace("id \"com.android.application\"", "id \"com.android.application\"\n    id \"com.google.gms.google-services\"")
-              open("android/app/build.gradle", "w").write(b)
-          elif os.path.exists("android/settings.gradle.kts"):
-              s = open("android/settings.gradle.kts").read()
-              s = s.replace("id(\"com.android.application\") version", "id(\"com.google.gms.google-services\") version \"4.4.2\" apply false\n    id(\"com.android.application\") version")
-              open("android/settings.gradle.kts", "w").write(s)
-              b = open("android/app/build.gradle.kts").read()
-              b = b.replace("minSdk = flutter.minSdkVersion", "minSdk = 23")
-              b = b.replace("id(\"com.android.application\")", "id(\"com.android.application\")\n    id(\"com.google.gms.google-services\")")
-              open("android/app/build.gradle.kts", "w").write(b)
-          '
+          sed -i 's/minSdkVersion flutter.minSdkVersion/minSdkVersion 23/g' android/app/build.gradle
+          sed -i 's/minSdk = flutter.minSdkVersion/minSdk = 23/g' android/app/build.gradle
+          sed -i '/com.android.application/a id "com.google.gms.google-services"' android/app/build.gradle
+          sed -i '/com.android.application/a id "com.google.gms.google-services" version "4.4.2" apply false' android/settings.gradle
       - run: flutter pub get
       - run: flutter build apk --release
       - uses: actions/upload-artifact@v4
         with:
           name: chat-uhh-apk
           path: build/app/outputs/flutter-apk/app-release.apk
-          

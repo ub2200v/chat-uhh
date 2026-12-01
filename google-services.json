@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "546620517427",
+    "project_id": "chat-uhh",
+    "storage_bucket": "chat-uhh.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:546620517427:android:7b2027d8ee5ac896164746",
+        "android_client_info": {
+          "package_name": "com.example.chat_uhh"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDMPfjqCUQJwQMor43Z1mqpfFZPAe92OBk"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

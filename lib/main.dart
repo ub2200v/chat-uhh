@@ -19,8 +19,8 @@ void main() async {
 class RomanticColors {
   static const Color blushBg = Color(0xFFFFF5F8);
   static const Color softPink = Color(0xFFFFE4EC);
-  static const Color rosePrimary = Color(0xFFE91E63);
-  static const Color deepRose = Color(0xFFC2185B);
+  static const Color rosePrimary = Color(0xFFFF6B9D);
+  static const Color deepRose = Color(0xFFE91E63);
   static const Color roseGold = Color(0xFFF48FB1);
   static const Color darkPlum = Color(0xFF4A152C);
   static const Color mutedMauve = Color(0xFF8E5A6E);
@@ -44,8 +44,8 @@ class ChatUhhApp extends StatelessWidget {
           surface: RomanticColors.blushBg,
         ),
         appBarTheme: const AppBarTheme(
-          backgroundColor: RomanticColors.blushBg,
-          foregroundColor: RomanticColors.darkPlum,
+          backgroundColor: RomanticColors.rosePrimary,
+          foregroundColor: Colors.white,
           elevation: 0,
           centerTitle: false,
         ),
@@ -55,16 +55,16 @@ class ChatUhhApp extends StatelessWidget {
           hintStyle: const TextStyle(color: RomanticColors.mutedMauve, fontSize: 14),
           contentPadding: const EdgeInsets.symmetric(horizontal: 18, vertical: 14),
           border: OutlineInputBorder(
-            borderRadius: BorderRadius.circular(24),
-            borderSide: BorderSide(color: RomanticColors.roseGold.withOpacity(0.4)),
+            borderRadius: BorderRadius.circular(18),
+            borderSide: BorderSide(color: RomanticColors.roseGold.withOpacity(0.5)),
           ),
           enabledBorder: OutlineInputBorder(
-            borderRadius: BorderRadius.circular(24),
-            borderSide: BorderSide(color: RomanticColors.roseGold.withOpacity(0.4)),
+            borderRadius: BorderRadius.circular(18),
+            borderSide: BorderSide(color: RomanticColors.roseGold.withOpacity(0.5)),
           ),
           focusedBorder: OutlineInputBorder(
-            borderRadius: BorderRadius.circular(24),
-            borderSide: const BorderSide(color: RomanticColors.rosePrimary, width: 1.6),
+            borderRadius: BorderRadius.circular(18),
+            borderSide: const BorderSide(color: RomanticColors.deepRose, width: 1.6),
           ),
         ),
       ),
@@ -74,12 +74,12 @@ class ChatUhhApp extends StatelessWidget {
           if (snapshot.connectionState == ConnectionState.waiting) {
             return const Scaffold(
               body: Center(
-                child: CircularProgressIndicator(color: RomanticColors.rosePrimary),
+                child: CircularProgressIndicator(color: RomanticColors.deepRose),
               ),
             );
           }
           if (snapshot.hasData) {
-            return const HomeChatsScreen();
+            return const MainNavigationScreen();
           }
           return const RomanticAuthScreen();
         },
@@ -147,7 +147,8 @@ class _RomanticAuthScreenState extends State<RomanticAuthScreen> {
           'name': name,
           'username': rawUser,
           'email': email,
-          'bio': 'Living in a romantic fairytale 💖',
+          'bio': 'Hey there! Using chat uhh💖',
+          'photoUrl': '',
           'createdAt': FieldValue.serverTimestamp(),
         });
       }
@@ -201,11 +202,11 @@ class _RomanticAuthScreenState extends State<RomanticAuthScreen> {
               child: Container(
                 padding: const EdgeInsets.all(24),
                 decoration: BoxDecoration(
-                  color: Colors.white.withOpacity(0.92),
+                  color: Colors.white.withOpacity(0.95),
                   borderRadius: BorderRadius.circular(32),
                   boxShadow: [
                     BoxShadow(
-                      color: RomanticColors.rosePrimary.withOpacity(0.12),
+                      color: RomanticColors.deepRose.withOpacity(0.12),
                       blurRadius: 24,
                       offset: const Offset(0, 10),
                     ),
@@ -231,7 +232,6 @@ class _RomanticAuthScreenState extends State<RomanticAuthScreen> {
                         fontSize: 28,
                         fontWeight: FontWeight.bold,
                         color: RomanticColors.darkPlum,
-                        letterSpacing: 0.5,
                       ),
                     ),
                     const SizedBox(height: 4),
@@ -245,15 +245,15 @@ class _RomanticAuthScreenState extends State<RomanticAuthScreen> {
                         controller: _nameCtrl,
                         decoration: const InputDecoration(
                           hintText: 'Your Cute Name',
-                          prefixIcon: Icon(Icons.person_outline, color: RomanticColors.rosePrimary),
+                          prefixIcon: Icon(Icons.person_outline, color: RomanticColors.deepRose),
                         ),
                       ),
                       const SizedBox(height: 12),
                       TextField(
                         controller: _usernameCtrl,
                         decoration: const InputDecoration(
-                          hintText: 'Unique Username (e.g. angel_01)',
-                          prefixIcon: Icon(Icons.alternate_email, color: RomanticColors.rosePrimary),
+                          hintText: 'Unique Username (e.g. kissu)',
+                          prefixIcon: Icon(Icons.alternate_email, color: RomanticColors.deepRose),
                         ),
                       ),
                       const SizedBox(height: 12),
@@ -263,7 +263,7 @@ class _RomanticAuthScreenState extends State<RomanticAuthScreen> {
                       keyboardType: TextInputType.emailAddress,
                       decoration: const InputDecoration(
                         hintText: 'Email Address',
-                        prefixIcon: Icon(Icons.mail_outline_rounded, color: RomanticColors.rosePrimary),
+                        prefixIcon: Icon(Icons.mail_outline_rounded, color: RomanticColors.deepRose),
                       ),
                     ),
                     const SizedBox(height: 12),
@@ -272,7 +272,7 @@ class _RomanticAuthScreenState extends State<RomanticAuthScreen> {
                       obscureText: true,
                       decoration: const InputDecoration(
                         hintText: 'Secret Password',
-                        prefixIcon: Icon(Icons.lock_outline_rounded, color: RomanticColors.rosePrimary),
+                        prefixIcon: Icon(Icons.lock_outline_rounded, color: RomanticColors.deepRose),
                       ),
                     ),
                     if (isLogin)
@@ -299,7 +299,6 @@ class _RomanticAuthScreenState extends State<RomanticAuthScreen> {
                           shape: RoundedRectangleBorder(
                             borderRadius: BorderRadius.circular(25),
                           ),
-                          elevation: 4,
                         ),
                         child: isLoading
                             ? const SizedBox(
@@ -337,16 +336,197 @@ class _RomanticAuthScreenState extends State<RomanticAuthScreen> {
   }
 }
 
-class HomeChatsScreen extends StatefulWidget {
-  const HomeChatsScreen({super.key});
+class MainNavigationScreen extends StatefulWidget {
+  const MainNavigationScreen({super.key});
 
   @override
-  State<HomeChatsScreen> createState() => _HomeChatsScreenState();
+  State<MainNavigationScreen> createState() => _MainNavigationScreenState();
 }
 
-class _HomeChatsScreenState extends State<HomeChatsScreen> {
-  final currentUser = FirebaseAuth.instance.currentUser!;
-  String searchQuery = '';
+class _MainNavigationScreenState extends State<MainNavigationScreen> {
+  int _selectedIndex = 0;
+
+  @override
+  Widget build(BuildContext context) {
+    final screens = [
+      ChatsTab(onSwitchToSearch: () => setState(() => _selectedIndex = 1)),
+      const SearchTab(),
+      const ProfileTab(),
+    ];
+
+    return Scaffold(
+      appBar: AppBar(
+        title: const Text(
+          'chat uhh💖',
+          style: TextStyle(fontWeight: FontWeight.bold, fontSize: 22, color: Colors.white),
+        ),
+      ),
+      body: screens[_selectedIndex],
+      bottomNavigationBar: NavigationBar(
+        backgroundColor: RomanticColors.blushBg,
+        indicatorColor: RomanticColors.softPink,
+        selectedIndex: _selectedIndex,
+        onDestinationSelected: (index) => setState(() => _selectedIndex = index),
+        destinations: const [
+          NavigationDestination(
+            icon: Icon(Icons.chat_bubble_outline_rounded, color: RomanticColors.darkPlum),
+            selectedIcon: Icon(Icons.chat_bubble_rounded, color: RomanticColors.deepRose),
+            label: 'Chats',
+          ),
+          NavigationDestination(
+            icon: Icon(Icons.search_rounded, color: RomanticColors.darkPlum),
+            selectedIcon: Icon(Icons.search_rounded, color: RomanticColors.deepRose),
+            label: 'Search',
+          ),
+          NavigationDestination(
+            icon: Icon(Icons.person_outline_rounded, color: RomanticColors.darkPlum),
+            selectedIcon: Icon(Icons.person_rounded, color: RomanticColors.deepRose),
+            label: 'Profile',
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class ChatsTab extends StatelessWidget {
+  final VoidCallback onSwitchToSearch;
+  const ChatsTab({super.key, required this.onSwitchToSearch});
+
+  @override
+  Widget build(BuildContext context) {
+    final currentUid = FirebaseAuth.instance.currentUser!.uid;
+
+    return StreamBuilder<QuerySnapshot>(
+      stream: FirebaseFirestore.instance
+          .collection('chats')
+          .where('participants', arrayContains: currentUid)
+          .snapshots(),
+      builder: (context, snapshot) {
+        if (!snapshot.hasData) {
+          return const Center(
+            child: CircularProgressIndicator(color: RomanticColors.deepRose),
+          );
+        }
+
+        final chats = snapshot.data!.docs;
+        if (chats.isEmpty) {
+          return Center(
+            child: GestureDetector(
+              onTap: onSwitchToSearch,
+              child: const Padding(
+                padding: EdgeInsets.all(24),
+                child: Text(
+                  'Koi chat nahi hai abhi!\nSearch tab se dost dhoondhein 💖',
+                  textAlign: TextAlign.center,
+                  style: TextStyle(
+                    color: RomanticColors.darkPlum,
+                    fontSize: 16,
+                    height: 1.5,
+                  ),
+                ),
+              ),
+            ),
+          );
+        }
+
+        return ListView.builder(
+          padding: const EdgeInsets.all(14),
+          itemCount: chats.length,
+          itemBuilder: (context, index) {
+            final chatData = chats[index].data() as Map<String, dynamic>;
+            final participants = List<String>.from(chatData['participants'] ?? []);
+            final peerUid = participants.firstWhere((id) => id != currentUid, orElse: () => currentUid);
+            final lastMessage = (chatData['lastMessage'] ?? 'Tap to chat 💌').toString();
+
+            return FutureBuilder<DocumentSnapshot>(
+              future: FirebaseFirestore.instance.collection('users').doc(peerUid).get(),
+              builder: (context, userSnap) {
+                final userData = userSnap.data?.data() as Map<String, dynamic>? ?? {};
+                final peerName = (userData['name'] ?? 'Sweetheart').toString();
+                final peerUsername = (userData['username'] ?? 'user').toString();
+                final photoUrl = (userData['photoUrl'] ?? '').toString();
+
+                return Container(
+                  margin: const EdgeInsets.only(bottom: 10),
+                  decoration: BoxDecoration(
+                    color: Colors.white,
+                    borderRadius: BorderRadius.circular(20),
+                    boxShadow: [
+                      BoxShadow(
+                        color: RomanticColors.deepRose.withOpacity(0.06),
+                        blurRadius: 10,
+                        offset: const Offset(0, 4),
+                      ),
+                    ],
+                  ),
+                  child: ListTile(
+                    contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 6),
+                    leading: CircleAvatar(
+                      radius: 26,
+                      backgroundColor: RomanticColors.softPink,
+                      backgroundImage: photoUrl.isNotEmpty ? NetworkImage(photoUrl) : null,
+                      child: photoUrl.isEmpty
+                          ? Text(
+                              peerName.isNotEmpty ? peerName[0].toUpperCase() : '💖',
+                              style: const TextStyle(
+                                color: RomanticColors.deepRose,
+                                fontWeight: FontWeight.bold,
+                                fontSize: 20,
+                              ),
+                            )
+                          : null,
+                    ),
+                    title: Text(
+                      peerName,
+                      style: const TextStyle(
+                        fontWeight: FontWeight.bold,
+                        color: RomanticColors.darkPlum,
+                        fontSize: 16,
+                      ),
+                    ),
+                    subtitle: Text(
+                      lastMessage,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: const TextStyle(color: RomanticColors.mutedMauve, fontSize: 13),
+                    ),
+                    trailing: const Icon(Icons.favorite_rounded, color: RomanticColors.roseGold, size: 20),
+                    onTap: () {
+                      Navigator.push(
+                        context,
+                        MaterialPageRoute(
+                          builder: (_) => RomanticChatScreen(
+                            chatId: chats[index].id,
+                            peerUid: peerUid,
+                            peerName: peerName,
+                            peerUsername: peerUsername,
+                            peerPhoto: photoUrl,
+                          ),
+                        ),
+                      );
+                    },
+                  ),
+                );
+              },
+            );
+          },
+        );
+      },
+    );
+  }
+}
+
+class SearchTab extends StatefulWidget {
+  const SearchTab({super.key});
+
+  @override
+  State<SearchTab> createState() => _SearchTabState();
+}
+
+class _SearchTabState extends State<SearchTab> {
+  final currentUid = FirebaseAuth.instance.currentUser!.uid;
+  String query = '';
 
   String _getChatId(String uid1, String uid2) {
     return uid1.compareTo(uid2) < 0 ? '${uid1}_$uid2' : '${uid2}_$uid1';
@@ -354,144 +534,321 @@ class _HomeChatsScreenState extends State<HomeChatsScreen> {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      appBar: AppBar(
-        title: const Row(
-          children: [
-            Text(
-              'chat uhh💖',
-              style: TextStyle(
-                fontWeight: FontWeight.bold,
-                fontSize: 24,
-                color: RomanticColors.darkPlum,
-              ),
+    return Column(
+      children: [
+        Padding(
+          padding: const EdgeInsets.fromLTRB(16, 16, 16, 10),
+          child: TextField(
+            onChanged: (val) => setState(() => query = val.trim().toLowerCase().replaceAll('@', '')),
+            decoration: const InputDecoration(
+              hintText: 'Search by @username or name... 💕',
+              prefixIcon: Icon(Icons.search_rounded, color: RomanticColors.deepRose),
             ),
-          ],
+          ),
         ),
-        actions: [
-          IconButton(
-            tooltip: 'Logout',
-            icon: const Icon(Icons.logout_rounded, color: RomanticColors.deepRose),
-            onPressed: () => FirebaseAuth.instance.signOut(),
-          ),
-        ],
-      ),
-      body: Column(
-        children: [
-          Padding(
-            padding: const EdgeInsets.fromLTRB(16, 4, 16, 12),
-            child: TextField(
-              onChanged: (val) => setState(() => searchQuery = val.trim().toLowerCase().replaceAll('@', '')),
-              decoration: InputDecoration(
-                hintText: 'Search by @username or name... 💕',
-                prefixIcon: const Icon(Icons.search_rounded, color: RomanticColors.rosePrimary),
-                fillColor: Colors.white,
-              ),
-            ),
-          ),
-          Expanded(
-            child: StreamBuilder<QuerySnapshot>(
-              stream: FirebaseFirestore.instance.collection('users').snapshots(),
-              builder: (context, snapshot) {
-                if (!snapshot.hasData) {
-                  return const Center(
-                    child: CircularProgressIndicator(color: RomanticColors.rosePrimary),
-                  );
-                }
+        Expanded(
+          child: StreamBuilder<QuerySnapshot>(
+            stream: FirebaseFirestore.instance.collection('users').snapshots(),
+            builder: (context, snapshot) {
+              if (!snapshot.hasData) {
+                return const Center(
+                  child: CircularProgressIndicator(color: RomanticColors.deepRose),
+                );
+              }
 
-                final users = snapshot.data!.docs.where((doc) {
-                  final data = doc.data() as Map<String, dynamic>;
-                  if (data['uid'] == currentUser.uid) return false;
-                  if (searchQuery.isEmpty) return true;
-                  final uname = (data['username'] ?? '').toString().toLowerCase();
-                  final name = (data['name'] ?? '').toString().toLowerCase();
-                  return uname.contains(searchQuery) || name.contains(searchQuery);
-                }).toList();
+              final users = snapshot.data!.docs.where((doc) {
+                final data = doc.data() as Map<String, dynamic>;
+                if (data['uid'] == currentUid) return false;
+                if (query.isEmpty) return true;
+                final uname = (data['username'] ?? '').toString().toLowerCase();
+                final name = (data['name'] ?? '').toString().toLowerCase();
+                return uname.contains(query) || name.contains(query);
+              }).toList();
 
-                if (users.isEmpty) {
-                  return Center(
-                    child: Column(
-                      mainAxisSize: MainAxisSize.min,
-                      children: [
-                        Icon(Icons.favorite_border_rounded,
-                            size: 56, color: RomanticColors.roseGold.withOpacity(0.7)),
-                        const SizedBox(height: 10),
-                        const Text(
-                          'No cuties found yet 🌸\nInvite your friends to chat uhh💖',
-                          textAlign: TextAlign.center,
-                          style: TextStyle(color: RomanticColors.mutedMauve, fontSize: 15),
+              if (users.isEmpty) {
+                return const Center(
+                  child: Text(
+                    'No friends found yet 🌸\nShare chat uhh💖 APK with your friends!',
+                    textAlign: TextAlign.center,
+                    style: TextStyle(color: RomanticColors.mutedMauve, fontSize: 15),
+                  ),
+                );
+              }
+
+              return ListView.builder(
+                padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 6),
+                itemCount: users.length,
+                itemBuilder: (context, index) {
+                  final user = users[index].data() as Map<String, dynamic>;
+                  final name = (user['name'] ?? 'Sweetheart').toString();
+                  final username = (user['username'] ?? 'user').toString();
+                  final bio = (user['bio'] ?? '').toString();
+                  final photoUrl = (user['photoUrl'] ?? '').toString();
+                  final peerUid = user['uid'];
+
+                  return Container(
+                    margin: const EdgeInsets.only(bottom: 10),
+                    decoration: BoxDecoration(
+                      color: Colors.white,
+                      borderRadius: BorderRadius.circular(20),
+                      boxShadow: [
+                        BoxShadow(
+                          color: RomanticColors.deepRose.withOpacity(0.06),
+                          blurRadius: 10,
+                          offset: const Offset(0, 4),
                         ),
                       ],
                     ),
+                    child: ListTile(
+                      contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 6),
+                      leading: CircleAvatar(
+                        radius: 26,
+                        backgroundColor: RomanticColors.softPink,
+                        backgroundImage: photoUrl.isNotEmpty ? NetworkImage(photoUrl) : null,
+                        child: photoUrl.isEmpty
+                            ? Text(
+                                name.isNotEmpty ? name[0].toUpperCase() : '💖',
+                                style: const TextStyle(
+                                  color: RomanticColors.deepRose,
+                                  fontWeight: FontWeight.bold,
+                                  fontSize: 20,
+                                ),
+                              )
+                            : null,
+                      ),
+                      title: Text(
+                        '$name (@$username)',
+                        style: const TextStyle(
+                          fontWeight: FontWeight.bold,
+                          color: RomanticColors.darkPlum,
+                          fontSize: 15,
+                        ),
+                      ),
+                      subtitle: Text(
+                        bio.isNotEmpty ? bio : 'Tap to send love 💌',
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        style: const TextStyle(color: RomanticColors.mutedMauve, fontSize: 13),
+                      ),
+                      trailing: const Icon(Icons.favorite_rounded, color: RomanticColors.rosePrimary),
+                      onTap: () {
+                        Navigator.push(
+                          context,
+                          MaterialPageRoute(
+                            builder: (_) => RomanticChatScreen(
+                              chatId: _getChatId(currentUid, peerUid),
+                              peerUid: peerUid,
+                              peerName: name,
+                              peerUsername: username,
+                              peerPhoto: photoUrl,
+                            ),
+                          ),
+                        );
+                      },
+                    ),
                   );
-                }
+                },
+              );
+            },
+          ),
+        ),
+      ],
+    );
+  }
+}
 
-                return ListView.builder(
-                  padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 4),
-                  itemCount: users.length,
-                  itemBuilder: (context, index) {
-                    final user = users[index].data() as Map<String, dynamic>;
-                    final name = user['name'] ?? 'Sweetheart';
-                    final username = user['username'] ?? 'user';
-                    final peerUid = user['uid'];
+class ProfileTab extends StatefulWidget {
+  const ProfileTab({super.key});
 
-                    return Container(
-                      margin: const EdgeInsets.only(bottom: 10),
-                      decoration: BoxDecoration(
-                        color: Colors.white,
-                        borderRadius: BorderRadius.circular(22),
-                        boxShadow: [
-                          BoxShadow(
-                            color: RomanticColors.rosePrimary.withOpacity(0.06),
-                            blurRadius: 10,
-                            offset: const Offset(0, 4),
-                          ),
-                        ],
-                      ),
-                      child: ListTile(
-                        contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 6),
-                        leading: CircleAvatar(
-                          radius: 26,
-                          backgroundColor: RomanticColors.softPink,
-                          child: Text(
-                            name.isNotEmpty ? name[0].toUpperCase() : '💖',
-                            style: const TextStyle(
-                              color: RomanticColors.deepRose,
-                              fontWeight: FontWeight.bold,
-                              fontSize: 20,
-                            ),
-                          ),
-                        ),
-                        title: Text(
-                          name,
-                          style: const TextStyle(
-                            fontWeight: FontWeight.bold,
-                            color: RomanticColors.darkPlum,
-                            fontSize: 16,
-                          ),
-                        ),
-                        subtitle: Text(
-                          '@$username • Tap to send love 💌',
-                          style: const TextStyle(color: RomanticColors.mutedMauve, fontSize: 13),
-                        ),
-                        trailing: const Icon(Icons.favorite_rounded, color: RomanticColors.roseGold, size: 22),
-                        onTap: () {
-                          Navigator.push(
-                            context,
-                            MaterialPageRoute(
-                              builder: (_) => RomanticChatScreen(
-                                chatId: _getChatId(currentUser.uid, peerUid),
-                                peerName: name,
-                                peerUsername: username,
-                              ),
-                            ),
-                          );
-                        },
-                      ),
-                    );
-                  },
-                );
-              },
+  @override
+  State<ProfileTab> createState() => _ProfileTabState();
+}
+
+class _ProfileTabState extends State<ProfileTab> {
+  final currentUser = FirebaseAuth.instance.currentUser!;
+  final _usernameCtrl = TextEditingController();
+  final _bioCtrl = TextEditingController();
+  String photoUrl = '';
+  bool isLoaded = false;
+  bool isSaving = false;
+
+  @override
+  void initState() {
+    super.initState();
+    _loadProfile();
+  }
+
+  Future<void> _loadProfile() async {
+    final doc = await FirebaseFirestore.instance.collection('users').doc(currentUser.uid).get();
+    final data = doc.data() ?? {};
+    if (mounted) {
+      setState(() {
+        _usernameCtrl.text = (data['username'] ?? '').toString();
+        _bioCtrl.text = (data['bio'] ?? 'Hey there! Using chat uhh💖').toString();
+        photoUrl = (data['photoUrl'] ?? '').toString();
+        isLoaded = true;
+      });
+    }
+  }
+
+  Future<void> _changePhoto() async {
+    final picker = ImagePicker();
+    final picked = await picker.pickImage(source: ImageSource.gallery, imageQuality: 75);
+    if (picked == null) return;
+
+    setState(() => isSaving = true);
+    try {
+      final request = http.MultipartRequest(
+        'POST',
+        Uri.parse('https://catbox.moe/user/api.php'),
+      );
+      request.fields['reqtype'] = 'fileupload';
+      request.files.add(await http.MultipartFile.fromPath('fileToUpload', File(picked.path).path));
+
+      final response = await request.send();
+      final url = await response.stream.bytesToString();
+
+      if (url.startsWith('http')) {
+        await FirebaseFirestore.instance.collection('users').doc(currentUser.uid).update({
+          'photoUrl': url.trim(),
+        });
+        if (mounted) {
+          setState(() => photoUrl = url.trim());
+          _showSnack('Profile photo updated 💖');
+        }
+      }
+    } catch (e) {
+      _showSnack('Photo upload failed 💔');
+    } finally {
+      if (mounted) setState(() => isSaving = false);
+    }
+  }
+
+  Future<void> _saveProfile() async {
+    final newUsername = _usernameCtrl.text.trim().toLowerCase().replaceAll('@', '');
+    final newBio = _bioCtrl.text.trim();
+    if (newUsername.length < 3) {
+      _showSnack('Username kam se kam 3 letters ka rakhein 🌸');
+      return;
+    }
+
+    setState(() => isSaving = true);
+    try {
+      final check = await FirebaseFirestore.instance
+          .collection('users')
+          .where('username', isEqualTo: newUsername)
+          .get();
+      final takenByOther = check.docs.any((d) => d.id != currentUser.uid);
+      if (takenByOther) {
+        _showSnack('Username @$newUsername already taken 💔');
+        setState(() => isSaving = false);
+        return;
+      }
+
+      await FirebaseFirestore.instance.collection('users').doc(currentUser.uid).set({
+        'username': newUsername,
+        'bio': newBio,
+      }, SetOptions(merge: true));
+
+      _showSnack('Profile saved! 💖');
+    } catch (e) {
+      _showSnack('Save failed, try again');
+    } finally {
+      if (mounted) setState(() => isSaving = false);
+    }
+  }
+
+  void _showSnack(String msg) {
+    if (!mounted) return;
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(
+        content: Text(msg),
+        backgroundColor: RomanticColors.deepRose,
+        behavior: SnackBarBehavior.floating,
+      ),
+    );
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    if (!isLoaded) {
+      return const Center(
+        child: CircularProgressIndicator(color: RomanticColors.deepRose),
+      );
+    }
+
+    return SingleChildScrollView(
+      padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 28),
+      child: Column(
+        children: [
+          GestureDetector(
+            onTap: isSaving ? null : _changePhoto,
+            child: CircleAvatar(
+              radius: 54,
+              backgroundColor: RomanticColors.softPink,
+              backgroundImage: photoUrl.isNotEmpty ? NetworkImage(photoUrl) : null,
+              child: photoUrl.isEmpty
+                  ? const Icon(Icons.person_rounded, size: 52, color: RomanticColors.deepRose)
+                  : null,
+            ),
+          ),
+          const SizedBox(height: 10),
+          GestureDetector(
+            onTap: isSaving ? null : _changePhoto,
+            child: const Text(
+              'Photo badalne ke liye tap karein',
+              style: TextStyle(color: RomanticColors.mutedMauve, fontSize: 13),
+            ),
+          ),
+          const SizedBox(height: 24),
+          TextField(
+            controller: _usernameCtrl,
+            decoration: const InputDecoration(
+              labelText: 'Username',
+              labelStyle: TextStyle(color: RomanticColors.darkPlum),
+            ),
+          ),
+          const SizedBox(height: 16),
+          TextField(
+            controller: _bioCtrl,
+            decoration: const InputDecoration(
+              labelText: 'Bio',
+              labelStyle: TextStyle(color: RomanticColors.darkPlum),
+            ),
+          ),
+          const SizedBox(height: 24),
+          ElevatedButton(
+            onPressed: isSaving ? null : _saveProfile,
+            style: ElevatedButton.styleFrom(
+              backgroundColor: RomanticColors.rosePrimary,
+              foregroundColor: Colors.white,
+              padding: const EdgeInsets.symmetric(horizontal: 34, vertical: 14),
+              shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(28)),
+              elevation: 3,
+            ),
+            child: isSaving
+                ? const SizedBox(
+                    height: 20,
+                    width: 20,
+                    child: CircularProgressIndicator(color: Colors.white, strokeWidth: 2),
+                  )
+                : const Text(
+                    'Save Profile 💖',
+                    style: TextStyle(fontSize: 16, fontWeight: FontWeight.w600),
+                  ),
+          ),
+          const SizedBox(height: 18),
+          OutlinedButton.icon(
+            onPressed: () => FirebaseAuth.instance.signOut(),
+            icon: const Icon(Icons.logout_rounded, color: RomanticColors.rosePrimary, size: 20),
+            label: const Text(
+              'Logout',
+              style: TextStyle(color: RomanticColors.rosePrimary, fontSize: 15),
+            ),
+            style: OutlinedButton.styleFrom(
+              side: BorderSide(color: RomanticColors.rosePrimary.withOpacity(0.5)),
+              padding: const EdgeInsets.symmetric(horizontal: 28, vertical: 12),
+              shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(28)),
             ),
           ),
         ],
@@ -502,14 +859,18 @@ class _HomeChatsScreenState extends State<HomeChatsScreen> {
 
 class RomanticChatScreen extends StatefulWidget {
   final String chatId;
+  final String peerUid;
   final String peerName;
   final String peerUsername;
+  final String peerPhoto;
 
   const RomanticChatScreen({
     super.key,
     required this.chatId,
+    required this.peerUid,
     required this.peerName,
     required this.peerUsername,
+    required this.peerPhoto,
   });
 
   @override
@@ -523,15 +884,19 @@ class _RomanticChatScreenState extends State<RomanticChatScreen> {
 
   Future<void> _sendMessage({String? text, String? mediaUrl, String mediaType = 'text'}) async {
     if ((text == null || text.trim().isEmpty) && mediaUrl == null) return;
+    final cleanText = text?.trim() ?? '';
     _msgCtrl.clear();
 
-    await FirebaseFirestore.instance
-        .collection('chats')
-        .doc(widget.chatId)
-        .collection('messages')
-        .add({
+    final chatRef = FirebaseFirestore.instance.collection('chats').doc(widget.chatId);
+    await chatRef.set({
+      'participants': [currentUid, widget.peerUid],
+      'lastMessage': cleanText.isNotEmpty ? cleanText : (mediaType == 'video' ? '🎥 Video' : '📷 Photo'),
+      'updatedAt': FieldValue.serverTimestamp(),
+    }, SetOptions(merge: true));
+
+    await chatRef.collection('messages').add({
       'senderId': currentUid,
-      'text': text?.trim() ?? '',
+      'text': cleanText,
       'mediaUrl': mediaUrl ?? '',
       'mediaType': mediaType,
       'timestamp': FieldValue.serverTimestamp(),
@@ -589,18 +954,20 @@ class _RomanticChatScreenState extends State<RomanticChatScreen> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        backgroundColor: Colors.white,
-        elevation: 1,
-        shadowColor: RomanticColors.roseGold.withOpacity(0.2),
+        backgroundColor: RomanticColors.rosePrimary,
+        foregroundColor: Colors.white,
         title: Row(
           children: [
             CircleAvatar(
               radius: 19,
               backgroundColor: RomanticColors.softPink,
-              child: Text(
-                widget.peerName.isNotEmpty ? widget.peerName[0].toUpperCase() : '💖',
-                style: const TextStyle(color: RomanticColors.deepRose, fontWeight: FontWeight.bold),
-              ),
+              backgroundImage: widget.peerPhoto.isNotEmpty ? NetworkImage(widget.peerPhoto) : null,
+              child: widget.peerPhoto.isEmpty
+                  ? Text(
+                      widget.peerName.isNotEmpty ? widget.peerName[0].toUpperCase() : '💖',
+                      style: const TextStyle(color: RomanticColors.deepRose, fontWeight: FontWeight.bold),
+                    )
+                  : null,
             ),
             const SizedBox(width: 10),
             Column(
@@ -608,11 +975,11 @@ class _RomanticChatScreenState extends State<RomanticChatScreen> {
               children: [
                 Text(
                   widget.peerName,
-                  style: const TextStyle(fontSize: 16, fontWeight: FontWeight.bold, color: RomanticColors.darkPlum),
+                  style: const TextStyle(fontSize: 16, fontWeight: FontWeight.bold, color: Colors.white),
                 ),
                 Text(
                   '@${widget.peerUsername} • online 💖',
-                  style: const TextStyle(fontSize: 12, color: RomanticColors.rosePrimary),
+                  style: const TextStyle(fontSize: 12, color: Colors.white70),
                 ),
               ],
             ),
@@ -631,7 +998,7 @@ class _RomanticChatScreenState extends State<RomanticChatScreen> {
           children: [
             if (isUploading)
               const LinearProgressIndicator(
-                color: RomanticColors.rosePrimary,
+                color: RomanticColors.deepRose,
                 backgroundColor: RomanticColors.softPink,
               ),
             Expanded(
@@ -645,7 +1012,7 @@ class _RomanticChatScreenState extends State<RomanticChatScreen> {
                 builder: (context, snapshot) {
                   if (!snapshot.hasData) {
                     return const Center(
-                      child: CircularProgressIndicator(color: RomanticColors.rosePrimary),
+                      child: CircularProgressIndicator(color: RomanticColors.deepRose),
                     );
                   }
 
@@ -690,7 +1057,7 @@ class _RomanticChatScreenState extends State<RomanticChatScreen> {
                                       ),
                                       ElevatedButton(
                                         style: ElevatedButton.styleFrom(
-                                          backgroundColor: RomanticColors.rosePrimary,
+                                          backgroundColor: RomanticColors.deepRose,
                                           foregroundColor: Colors.white,
                                         ),
                                         onPressed: () {
@@ -715,7 +1082,7 @@ class _RomanticChatScreenState extends State<RomanticChatScreen> {
                             decoration: BoxDecoration(
                               gradient: isMe
                                   ? const LinearGradient(
-                                      colors: [Color(0xFFFF6090), Color(0xFFE91E63)],
+                                      colors: [Color(0xFFFF6B9D), Color(0xFFE91E63)],
                                     )
                                   : null,
                               color: isMe ? null : Colors.white,
@@ -727,7 +1094,7 @@ class _RomanticChatScreenState extends State<RomanticChatScreen> {
                               ),
                               boxShadow: [
                                 BoxShadow(
-                                  color: RomanticColors.rosePrimary.withOpacity(0.08),
+                                  color: RomanticColors.deepRose.withOpacity(0.08),
                                   blurRadius: 8,
                                   offset: const Offset(0, 3),
                                 ),
@@ -752,7 +1119,7 @@ class _RomanticChatScreenState extends State<RomanticChatScreen> {
                                       mainAxisSize: MainAxisSize.min,
                                       children: [
                                         Icon(Icons.play_circle_fill_rounded,
-                                            color: isMe ? Colors.white : RomanticColors.rosePrimary),
+                                            color: isMe ? Colors.white : RomanticColors.deepRose),
                                         const SizedBox(width: 8),
                                         Flexible(
                                           child: Text(
@@ -796,7 +1163,7 @@ class _RomanticChatScreenState extends State<RomanticChatScreen> {
                 color: Colors.white,
                 boxShadow: [
                   BoxShadow(
-                    color: RomanticColors.rosePrimary.withOpacity(0.07),
+                    color: RomanticColors.deepRose.withOpacity(0.07),
                     blurRadius: 12,
                     offset: const Offset(0, -3),
                   ),
@@ -822,6 +1189,14 @@ class _RomanticChatScreenState extends State<RomanticChatScreen> {
                         decoration: InputDecoration(
                           hintText: 'Write something sweet... 💖',
                           fillColor: RomanticColors.blushBg,
+                          border: OutlineInputBorder(
+                            borderRadius: BorderRadius.circular(24),
+                            borderSide: BorderSide.none,
+                          ),
+                          enabledBorder: OutlineInputBorder(
+                            borderRadius: BorderRadius.circular(24),
+                            borderSide: BorderSide.none,
+                          ),
                           contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
                         ),
                       ),
@@ -834,7 +1209,7 @@ class _RomanticChatScreenState extends State<RomanticChatScreen> {
                         decoration: const BoxDecoration(
                           shape: BoxShape.circle,
                           gradient: LinearGradient(
-                            colors: [Color(0xFFFF6090), Color(0xFFE91E63)],
+                            colors: [Color(0xFFFF6B9D), Color(0xFFE91E63)],
                           ),
                         ),
                         child: const Icon(Icons.favorite_rounded, color: Colors.white, size: 22),
